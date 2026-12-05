@@ -84,11 +84,11 @@ nav button{border:0;background:none;padding:10px 26px;border-radius:16px;color:v
   <div class=card><h3>Ánh sáng</h3><div class=ring><svg width=170 height=170 viewBox="0 0 120 120"><circle class=bg cx=60 cy=60 r=52 /><circle class=fg id=fg cx=60 cy=60 r=52 stroke-dasharray="0 327" /></svg><div><b id=lx>0</b><span>lux</span></div></div>
    <div class=c><span class=badge id=bg>--</span></div><div class=sens><div><b id=l1>0</b><span class=mu>Cảm biến 1</span></div><div><b id=l2>0</b><span class=mu>Cảm biến 2</span></div><div><b id=tg>0</b><span class=mu>Mục tiêu</span></div></div></div>
   <div class=card><h3>Hiện diện</h3><div class=rad id=rad>👤</div><div class=c><b id=pt>--</b><span class=mu id=ps></span></div>
-   <div class=pw><div><span class=mu>Đèn bật</span><b id=cn>0/4</b></div><div style="text-align:center"><span class=mu>Quạt bật</span><b id=fn>0/3</b></div><div style="text-align:right"><span class=mu>Công suất ≈</span><b id=pwr>0 W</b></div></div></div>
+   <div class=pw><div><span class=mu>Đèn bật</span><b id=cn>0/4</b></div><div style="text-align:center"><span class=mu>Quạt bật</span><b id=fn>0/4</b></div><div style="text-align:right"><span class=mu>Công suất ≈</span><b id=pwr>0 W</b></div></div></div>
  </div>
  <!-- Thẻ ĐÈN: 4 bóng, khóa khi ở chế độ Tự động -->
  <div class=card><h3>Đèn phòng học</h3><div class=grid id=g></div><div class=acts><button class=btn id=aOn>Bật tất cả đèn</button><button class="btn g" id=aOff>Tắt tất cả đèn</button></div></div>
- <!-- Thẻ QUẠT: 4 quạt, luôn điều khiển bằng tay (không bị khóa) -->
+ <!-- Thẻ QUẠT: 4 quạt (IN5..IN8), luôn điều khiển bằng tay (không bị khóa) -->
  <div class=card><h3>Quạt</h3><div class=grid id=f></div><div class=acts><button class=btn id=fOn>Bật tất cả quạt</button><button class="btn g" id=fOff>Tắt tất cả quạt</button></div></div>
 </section>
 <!-- ===== TRANG 2: CÀI ĐẶT ===== -->
@@ -111,7 +111,7 @@ nav button{border:0;background:none;padding:10px 26px;border-radius:16px;color:v
 // ================== KHAI BÁO CHUNG ==================
 const $ = id => document.getElementById(id);          // viết tắt của getElementById
 const LOCAL = location.protocol === 'http:';          // http = mở trực tiếp từ ESP32 (LAN); https = bản host từ xa
-let NL = 4, FF = 5, NF = 3;   // số đèn (r[0..3]), quạt bắt đầu từ r[5], số quạt (r[5..7]); tự cập nhật theo firmware
+let NL = 4, FF = 4, NF = 4;   // số đèn (r[0..3]), quạt bắt đầu từ r[4], số quạt (r[4..7]); tự cập nhật theo firmware
 const WATT = 36;                                      // công suất ước tính mỗi đèn (W) - đổi theo đèn thật
 const WATT_FAN = 50;                                  // công suất ước tính mỗi quạt (W) - đổi theo quạt thật
 let S = null;          // trạng thái mới nhất nhận từ thiết bị
@@ -172,7 +172,7 @@ function render(s) {
   $('off').hidden = true;                      // nhận được dữ liệu = còn kết nối
   $('dot').className = 'dot ok';
   const n = s.r.slice(0, NL).filter(x => x).length;    // số ĐÈN đang bật (r[0..3])
-  const nf = s.r.slice(FF, FF + NF).filter(x => x).length;      // số QUẠT đang bật (r[5..7])
+  const nf = s.r.slice(FF, FF + NF).filter(x => x).length;      // số QUẠT đang bật (r[4..7])
   const c = s.cfg;
 
   // Giờ + nút chế độ + dòng gợi ý
